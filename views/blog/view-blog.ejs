@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { title }) %>
+<body themebg-pattern="theme1">
+<%- include('../partials/header-sidebar', { title, user }) %>
+<div class="modern-page-title">
+    <div>
+        <h3>View Blogs</h3>
+        <p>Manage all blog posts with view and delete actions.</p>
+    </div>
+    <div class="modern-actions">
+        <a href="/blogs/add" class="btn btn-primary btn-round-modern waves-effect waves-light">Add Blog</a>
+    </div>
+</div>
+<div class="row">
+    <% if (blogs.length > 0) { %>
+        <% blogs.forEach(blog => { %>
+            <div class="col-xl-4 col-md-6 m-b-30">
+                <div class="modern-blog-card">
+                    <% if (blog.image) { %>
+                        <img class="modern-blog-img" src="<%= blog.image %>" alt="Blog Image">
+                    <% } else { %>
+                        <div class="modern-blog-img d-flex align-items-center justify-content-center"><span class="text-muted">No Image</span></div>
+                    <% } %>
+                    <div class="modern-blog-body">
+                        <h4 class="modern-blog-title"><%= blog.title %></h4>
+                        <div class="modern-blog-meta">By <%= blog.authorName %></div>
+                        <p class="modern-blog-text"><%= blog.desc.length > 135 ? blog.desc.substring(0, 135) + '...' : blog.desc %></p>
+                        <div class="modern-card-actions">
+                            <a href="/blogs/<%= blog._id %>" class="btn btn-soft-primary btn-round-modern btn-sm waves-effect waves-light">View Blog</a>
+                            <form action="/blogs/delete/<%= blog._id %>" method="POST" onsubmit="return confirm('Delete this blog?')">
+                                <input type="hidden" name="backUrl" value="/blogs">
+                                <button type="submit" class="btn btn-soft-danger btn-round-modern btn-sm waves-effect waves-light">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <div class="col-sm-12">
+            <div class="empty-modern">
+                <h4>No Blog Found</h4>
+                <p>Add your first blog from Add Blog page.</p>
+                <a href="/blogs/add" class="btn btn-primary btn-round-modern waves-effect waves-light">Add Blog</a>
+            </div>
+        </div>
+    <% } %>
+</div>
+<%- include('../partials/footer-scripts') %>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('../partials/head', { title }) %>
+<body themebg-pattern="theme1">
+<%- include('../partials/header-sidebar', { title, user }) %>
+<div class="modern-page-title">
+    <div>
+        <h3>Add New Blog</h3>
+        <p>Create a clean blog post with image, title, author and description.</p>
+    </div>
+    <a href="/blogs" class="btn btn-primary btn-round-modern waves-effect waves-light">View Blogs</a>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="card modern-form-card">
+            <div class="card-block">
+                <% if (error) { %><div class="alert alert-danger text-center"><%= error %></div><% } %>
+                <form action="/blogs/add" method="POST" enctype="multipart/form-data">
+                    <div class="modern-form-grid">
+                        <div class="modern-field">
+                            <label>Blog Title</label>
+                            <input type="text" name="title" class="modern-control" placeholder="Enter blog title" required>
+                        </div>
+                        <div class="modern-field">
+                            <label>Author Name</label>
+                            <input type="text" name="authorName" class="modern-control" placeholder="Enter author name" required>
+                        </div>
+                    </div>
+                    <div class="modern-field">
+                        <label>Blog Image</label>
+                        <input type="file" name="image" class="modern-control modern-file" accept="image/*">
+                    </div>
+                    <div class="modern-field">
+                        <label>Blog Description</label>
+                        <textarea name="desc" class="modern-control" rows="8" placeholder="Write your blog description here..." required></textarea>
+                    </div>
+                    <div class="modern-actions">
+                        <button type="submit" class="btn btn-primary btn-round-modern waves-effect waves-light">Save Blog</button>
+                        <a href="/dashboard" class="btn btn-inverse btn-round-modern waves-effect waves-light">Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer-scripts') %>
+</body>
+</html>
